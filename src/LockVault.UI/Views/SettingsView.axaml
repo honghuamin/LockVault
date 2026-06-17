@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             x:Class="LockVault.UI.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Spacing="24" Margin="24" MaxWidth="540">
+            <!-- ── Security ── -->
+            <Border Padding="16" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Security" FontSize="18" FontWeight="Bold" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Idle Lock (minutes):" VerticalAlignment="Center" Width="160" />
+                        <NumericUpDown Value="{Binding IdleLockMinutes}" Minimum="0" Maximum="120" Width="100" />
+                        <TextBlock Text="(0 = off)" FontSize="11" Foreground="Gray" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <CheckBox IsChecked="{Binding AutoUnlock}">Enable Auto-Unlock (for DPAPI / None modes)</CheckBox>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Authentication Mode ── -->
+            <Border Padding="16" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="8">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Authentication Mode" FontSize="18" FontWeight="Bold" />
+                    <TextBlock Text="Current mode:" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CurrentAuthMode}" FontSize="14"
+                               Foreground="{DynamicResource SystemAccentBrush}" />
+
+                    <StackPanel Spacing="6" Margin="0,8,0,0">
+                        <TextBlock Text="Switch to:" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding AuthModeOptions}"
+                                  SelectedIndex="{Binding TargetAuthModeIndex, Mode=TwoWay}"
+                                  DisplayMemberBinding="{Binding DisplayName}" />
+                    </StackPanel>
+
+                    <!-- 切换到密码模式时需要输入新密码 -->
+                    <StackPanel Spacing="8" IsVisible="{Binding ShowSwitchPasswordFields}">
+                        <TextBox Text="{Binding SwitchPassword}" PasswordChar="*"
+                                 Watermark="New password" />
+                        <TextBox Text="{Binding SwitchConfirmPassword}" PasswordChar="*"
+                                 Watermark="Confirm new password" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding ModeSwitchMessage}" TextWrapping="Wrap" />
+
+                    <Button Content="Switch Authentication Mode"
+                            Command="{Binding SwitchAuthModeCommand}"
+                            HorizontalAlignment="Right" />
+                </StackPanel>
+            </Border>
+
+            <!-- ── Clipboard ── -->
+            <Border Padding="16" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Clipboard" FontSize="18" FontWeight="Bold" />
+                    <CheckBox IsChecked="{Binding ClipboardEnabled}">Enable Clipboard Monitoring</CheckBox>
+                    <CheckBox IsChecked="{Binding ClipboardAutoDecrypt}">Auto-Decrypt</CheckBox>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Crypto ── -->
+            <Border Padding="16" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Crypto" FontSize="18" FontWeight="Bold" />
+                    <TextBlock Text="Only applies to new vaults; existing vaults are unchanged." FontSize="11" Foreground="Gray" />
+                </StackPanel>
+            </Border>
+
+            <!-- ── Change Password (only for Password mode) ── -->
+            <Border Padding="16" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="8"
+                    IsVisible="{Binding IsPasswordMode}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Change Password" FontSize="18" FontWeight="Bold" />
+                    <TextBox Text="{Binding NewPassword}" PasswordChar="*" Watermark="New password" />
+                    <TextBox Text="{Binding ConfirmPassword}" PasswordChar="*" Watermark="Confirm new password" />
+                    <Button Content="Change Password" Command="{Binding ChangePasswordCommand}"
+                            HorizontalAlignment="Right" />
+                    <TextBlock Text="{Binding PasswordMessage}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

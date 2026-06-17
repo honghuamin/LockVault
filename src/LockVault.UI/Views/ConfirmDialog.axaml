@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LockVault.UI.Views.ConfirmDialog"
+        Title="确认"
+        Width="380" Height="180"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+
+    <Grid RowDefinitions="*,Auto" Margin="16">
+        <StackPanel Grid.Row="0" VerticalAlignment="Center" Spacing="6">
+            <TextBlock x:Name="TitleText" FontWeight="SemiBold" FontSize="15" />
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="Gray" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="是" Click="OnYes" Width="72" />
+            <Button Content="否" Click="OnNo" Width="72" />
+            <Button Content="取消" Click="OnCancel" Width="72" />
+        </StackPanel>
+    </Grid>
+</Window>

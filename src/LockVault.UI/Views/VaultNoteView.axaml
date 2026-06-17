@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             xmlns:local="using:LockVault.Contracts"
+             x:Class="LockVault.UI.Views.VaultNoteView"
+             x:Name="Root"
+             x:DataType="vm:VaultNoteViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,*" Margin="16">
+
+        <!-- 工具栏 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <TextBox Text="{Binding SearchText}" Watermark="搜索笔记名称..." Width="200"
+                     KeyDown="OnSearchKeyDown" />
+            <Button Content="🔍" Command="{Binding LoadCommand}" />
+            <Button Content="+ 新建" Command="{Binding NewCommand}" />
+        </StackPanel>
+
+        <!-- 笔记列表 -->
+        <ListBox Grid.Row="2" ItemsSource="{Binding Notes}"
+                 SelectedItem="{Binding SelectedNote, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:VaultNoteDto">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,2">
+                        <TextBlock Grid.Column="0" Text="📝" FontSize="16" Margin="0,0,8,0" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Text="{Binding UpdatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
+                                       FontSize="11" Foreground="Gray" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="🗑" Margin="4,0"
+                                Command="{Binding ElementName=Root, Path=DataContext.DeleteCommand}"
+                                CommandParameter="{Binding}" Height="28" Width="32" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- 拖动分割线：列表与下方区域之间 -->
+        <GridSplitter Grid.Row="3" ResizeDirection="Rows"
+                      Height="6" Background="Transparent"
+                      HorizontalAlignment="Stretch" />
+
+        <!-- 新建模式（无选中条目时显示） -->
+        <Border Grid.Row="4" IsVisible="{Binding IsNewEditorVisible}" Padding="0,8,0,0">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <TextBox Grid.Row="0" Text="{Binding EditName}" Watermark="笔记名称" />
+                <ComboBox Grid.Row="1" SelectedIndex="{Binding EditTypeIndex}" Margin="0,4,0,0">
+                    <ComboBoxItem Content="文本" />
+                    <ComboBoxItem Content="JSON" />
+                    <ComboBoxItem Content="密钥/密码" />
+                </ComboBox>
+                <TextBox Grid.Row="2" Text="{Binding EditContent}" Watermark="内容"
+                         AcceptsReturn="True" Margin="0,4,0,0" />
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8"
+                            HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <Button Content="取消" Command="{Binding CancelNewCommand}" />
+                    <Button Content="💾 保存" Command="{Binding SaveNewCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 查看/编辑已有笔记（选中条目后显示） -->
+        <Border Grid.Row="4" IsVisible="{Binding IsNoteEditorVisible}" Padding="0,8,0,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <!-- 笔记名称（只读显示） -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                    <TextBlock Text="📝" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding SelectedNote.Name}" FontWeight="SemiBold" FontSize="15"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- 内容（默认只读，编辑时变为可编辑） -->
+                <TextBox Grid.Row="1" Text="{Binding EditContent}"
+                         IsReadOnly="{Binding !IsEditing}"
+                         AcceptsReturn="True" />
+
+                <!-- 按钮区域：只读时显示"编辑"/"关闭"，编辑时显示"取消"/"保存" -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"
+                            HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <!-- 只读模式按钮 -->
+                    <Button Content="✏️ 编辑" Command="{Binding StartEditCommand}"
+                            IsVisible="{Binding !IsEditing}" />
+                    <Button Content="关闭" Command="{Binding CancelViewCommand}"
+                            IsVisible="{Binding !IsEditing}" />
+                    <!-- 编辑模式按钮 -->
+                    <Button Content="取消" Command="{Binding CancelEditCommand}"
+                            IsVisible="{Binding IsEditing}" />
+                    <Button Content="💾 保存" Command="{Binding SaveEditCommand}"
+                            IsVisible="{Binding IsEditing}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,74 @@
+<UserControl x:Name="Root" xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             xmlns:local="using:LockVault.Contracts"
+             x:Class="LockVault.UI.Views.FileVaultView"
+             x:DataType="vm:FileVaultViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <!-- 顶部工具栏：Add & Lock + 搜索框 + 搜索 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <Button Content="Add &amp; Lock File" Command="{Binding AddAndLockCommand}" />
+            <TextBox Text="{Binding SearchText}" Watermark="搜索文件名"
+                     Width="240" VerticalAlignment="Center" />
+            <Button Content="🔍 搜索" Command="{Binding SearchCommand}" />
+        </StackPanel>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding Files}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:VaultFileDto">
+                    <Border Padding="8" Margin="0,2"
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            CornerRadius="4">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <!-- 文件名 + 状态 -->
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" />
+                            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal"
+                                        Spacing="4" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding Status}" FontSize="12" Foreground="Gray" />
+                                <TextBlock Text="-" FontSize="12" Foreground="Gray" />
+                                <TextBlock Text="{Binding Size, StringFormat='{}{0:N0} B'}"
+                                           FontSize="12" Foreground="Gray" />
+                            </StackPanel>
+
+                            <!-- 操作按钮（按状态显隐） -->
+                            <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                        Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <!-- 打开原目录（两种状态都有） -->
+                                <Button Content="📂 原目录" FontSize="12" Height="28"
+                                        Command="{Binding ElementName=Root, Path=DataContext.OpenOriginalDirCommand}"
+                                        CommandParameter="{Binding}" />
+
+                                <!-- 打开解密目录（仅 Locked） -->
+                                <Button Content="📄 解密目录" FontSize="12" Height="28"
+                                        IsVisible="{Binding IsLocked}"
+                                        Command="{Binding ElementName=Root, Path=DataContext.OpenDecryptedDirCommand}"
+                                        CommandParameter="{Binding}" />
+
+                                <!-- Unlock（仅 Locked） -->
+                                <Button Content="🔓 Unlock" FontSize="12" Height="28"
+                                        IsVisible="{Binding IsLocked}"
+                                        Command="{Binding ElementName=Root, Path=DataContext.UnlockCommand}"
+                                        CommandParameter="{Binding}" />
+
+                                <!-- Lock（仅 Unlocked） -->
+                                <Button Content="🔒 Lock" FontSize="12" Height="28"
+                                        IsVisible="{Binding IsUnlocked}"
+                                        Command="{Binding ElementName=Root, Path=DataContext.LockCommand}"
+                                        CommandParameter="{Binding}" />
+
+                                <!-- Remove（两种状态都有） -->
+                                <Button Content="🗑 Remove" FontSize="12" Height="28"
+                                        Command="{Binding ElementName=Root, Path=DataContext.RemoveCommand}"
+                                        CommandParameter="{Binding}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Margin="0,8,0,0" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             x:Class="LockVault.UI.Views.FirstRunView"
+             x:DataType="vm:FirstRunViewModel">
+
+    <Grid RowDefinitions="*" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
+        <Border Padding="32" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="8">
+            <StackPanel Spacing="16">
+                <TextBlock Text="欢迎使用 锁密" FontSize="24" FontWeight="Bold"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Choose your authentication mode and create your vault."
+                           FontSize="14" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           TextWrapping="Wrap" />
+
+                <!-- 认证模式选择 -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Authentication Mode:" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding AuthModeOptions}"
+                              SelectedIndex="{Binding SelectedAuthModeIndex, Mode=TwoWay}"
+                              DisplayMemberBinding="{Binding DisplayName}" />
+                    <TextBlock Text="{Binding SelectedAuthModeDescription}"
+                               FontSize="11" Foreground="Gray" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <!-- 密码输入区域（仅密码模式可见） -->
+                <StackPanel Spacing="12" IsVisible="{Binding ShowPasswordFields}">
+                    <TextBlock Text="Master Password:" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding Password}" PasswordChar="*" FontSize="16"
+                             IsEnabled="{Binding !IsBusy}" />
+
+                    <TextBlock Text="Confirm Password:" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding ConfirmPassword}" PasswordChar="*" FontSize="16"
+                             IsEnabled="{Binding !IsBusy}" />
+
+                    <TextBlock Text="This password cannot be recovered if forgotten." FontSize="12"
+                               Foreground="Orange" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+
+                <Button Content="Create Vault" Command="{Binding CreateVaultCommand}"
+                        IsEnabled="{Binding !IsBusy}" FontSize="16" Height="44"
+                        HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

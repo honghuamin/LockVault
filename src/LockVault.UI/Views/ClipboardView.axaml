@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             x:Class="LockVault.UI.Views.ClipboardView"
+             x:DataType="vm:ClipboardViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="16">
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="Clipboard Encryption" FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,12" />
+
+        <!-- 监听开关 -->
+        <CheckBox Grid.Row="1" IsChecked="{Binding IsEnabled}" Margin="0,0,0,12">
+            Enable clipboard monitoring (ENC1: protocol)
+        </CheckBox>
+
+        <!-- 加密区 -->
+        <TextBlock Grid.Row="2" Text="Encrypt text to clipboard:" FontWeight="SemiBold"
+                   Margin="0,0,0,4" />
+        <TextBox Grid.Row="3" Text="{Binding Plaintext}" Watermark="Enter plaintext..."
+                 AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" />
+
+        <Button Grid.Row="4" Content="Encrypt to Clipboard"
+                Command="{Binding EncryptToClipboardCommand}"
+                HorizontalAlignment="Left" Margin="0,8" />
+
+        <!-- 解密区 -->
+        <TextBlock Grid.Row="5" Text="Decrypt from clipboard:" FontWeight="SemiBold"
+                   Margin="0,8,0,4" />
+        <TextBox Grid.Row="6" Text="{Binding EncryptedText}" Watermark="Paste ENC1: ciphertext..."
+                 AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" />
+
+        <Button Grid.Row="7" Content="Decrypt to Clipboard"
+                Command="{Binding DecryptFromClipboardCommand}"
+                HorizontalAlignment="Left" Margin="0,8,0,0" />
+
+        <!-- 状态 -->
+        <TextBlock Grid.Row="8" Text="{Binding StatusMessage}" FontWeight="SemiBold"
+                   Margin="0,8,0,0" />
+    </Grid>
+</UserControl>

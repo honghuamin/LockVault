@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             x:Class="LockVault.UI.Views.RecoveryView"
+             x:DataType="vm:RecoveryViewModel">
+
+    <Grid MaxWidth="480" Margin="16" HorizontalAlignment="Center">
+        <Border Padding="24" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="8">
+            <StackPanel Spacing="16">
+                <TextBlock Text="Warning: Abnormal Shutdown Detected" FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="{Binding JournalInfo}" TextWrapping="Wrap" FontSize="13" />
+
+                <TextBlock Text="Choose how to proceed:" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+                <Button Content="Auto-Recover (Recommended) - Save changes back to vault"
+                        Command="{Binding AutoRecoverCommand}"
+                        IsEnabled="{Binding !IsBusy}" Height="44" />
+
+                <Button Content="Continue Editing - Return without changes"
+                        Command="{Binding ResumeCommand}"
+                        IsEnabled="{Binding !IsBusy}" Height="44" />
+
+                <Button Content="Discard Changes (Irreversible) - Delete plaintext"
+                        Command="{Binding DiscardCommand}"
+                        IsEnabled="{Binding !IsBusy}" Height="44"
+                        Foreground="Red" />
+
+                <TextBlock Text="{Binding StatusMessage}" FontWeight="SemiBold" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

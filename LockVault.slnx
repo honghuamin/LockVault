@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LockVault.Contracts/LockVault.Contracts.csproj" />
+    <Project Path="src/LockVault.Core/LockVault.Core.csproj" />
+    <Project Path="src/LockVault.Platform/LockVault.Platform.csproj" />
+    <Project Path="src/LockVault.Services/LockVault.Services.csproj" />
+    <Project Path="src/LockVault.Storage/LockVault.Storage.csproj" />
+    <Project Path="src/LockVault.UI/LockVault.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LockVault.Core.Tests/LockVault.Core.Tests.csproj" />
+    <Project Path="tests/LockVault.Services.Tests/LockVault.Services.Tests.csproj" />
+    <Project Path="tests/LockVault.Storage.Tests/LockVault.Storage.Tests.csproj" />
+    <Project Path="tests/LockVault.UI.Tests/LockVault.UI.Tests.csproj" />
+  </Folder>
+</Solution>

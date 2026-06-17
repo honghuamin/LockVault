@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LockVault.UI.ViewModels"
+             x:Class="LockVault.UI.Views.UnlockView"
+             x:DataType="vm:UnlockViewModel">
+
+    <Grid RowDefinitions="*" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="380">
+        <Border Padding="32" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="8">
+            <StackPanel Spacing="16">
+                <TextBlock Text="锁密" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding UnlockPromptText}" FontSize="14" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           TextWrapping="Wrap" />
+
+                <!-- 密码输入框（仅密码模式可见） -->
+                <TextBox Text="{Binding Password}" PasswordChar="*" FontSize="18"
+                         IsEnabled="{Binding !IsBusy}"
+                         IsVisible="{Binding ShowPasswordField}" />
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+
+                <Button Content="{Binding UnlockButtonText}" Command="{Binding UnlockCommand}"
+                        IsEnabled="{Binding !IsBusy}" FontSize="16" Height="44"
+                        HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
